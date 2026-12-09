@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Space Families
+  description: 'Proves four uniform real flat-space exterior-quotient instanton symbol theorems across
+    three fixed-rank classical compact symmetric-space families for unbounded dimension parameter q: (1)
+    universal H^1(xi) = 0 primeness criterion, (2) dim H^2(xi) >= C(q+1,2) - 2 for BDI(2,q) (q >= 3),
+    (3) dim H^2(xi) >= 2 and dim H^3(xi) >= 5 for AIII(2,q) and AIII(3,q) (q >= 3), and (4) complete degree-3
+    classification for CII(1,q) = HP^q (q >= 2).'
+  authors:
+  - Jeffrey Quesnelle
+  responsible_maintainers:
+  - Jeffrey Quesnelle
+  license: MIT
+classification:
+  arxiv:
+  - math.DG
+  - math-ph
+  msc2020:
+  - 53C35
+  - 58J10
+  - 53C07
+  - 53C26
+sources:
+- title: Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Space Families
+  authors:
+  - Jeffrey Quesnelle
+  type: original-proof
+  id: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/classical_instanton_symbols
+  relationship: other
+  note: Original proof discovered and formalized autonomously by Hermes Agent (Nous Research) and verified
+    in Lean 4; the companion exposition is published in NousResearch/math-and-science.
+- title: Yang-Mills fields on quaternionic spaces
+  authors:
+  - M. Mamone Capria
+  - Simon M. Salamon
+  type: paper
+  relationship: background
+  note: Classical quaternionic Yang-Mills complex motivating the CII(1,q) family.
+- title: A generalization of the notion of instanton
+  authors:
+  - R. Reyes Carrion
+  type: paper
+  relationship: background
+  note: Introduces the instanton deformation complex for G-structures.
+status:
+  scope: Formally proves all four target theorems in CartanClassicalInstantonSymbols for all uniform dimension
+    parameters q >= 2 or q >= 3 over R. The terminal quaternionic cohomology corollary H^q(xi) != 0 and
+    curved-manifold discussion appear outside Lean in the companion paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: CartanClassicalInstantonSymbols.universal_Q1_criterion
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: CartanClassicalInstantonSymbols.bdi_2q_obstruction
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: CartanClassicalInstantonSymbols.aiii_p2_p3_obstruction
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: CartanClassicalInstantonSymbols.cii_1q_complete_classification
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - frontier reasoning models via Hermes Agent
+    framework: Hermes Agent (hermes-proof-finder)
+    tool_setup: 'Autonomous two-phase proof discovery (Phase A cross-model research and adversarial manuscript
+      review; Phase B parallel Lean 4 formalization with warm Lean LSP, lake build, #print axioms, and
+      lake comparator).'
+    cost:
+      hardware: API-only + local workstation for Lean 4 elaboration
+  notes: Discovered and formalized autonomously using Hermes Agent and the open-source hermes-proof-finder
+    plugin (https://github.com/NousResearch/proof-finder). Maintained and verified by Jeffrey Quesnelle
+    (Nous Research).
+fidelity:
+  divergences: The four formalized theorems classify flat tangent-space exterior-quotient symbols; curved
+    instanton complexes and the terminal H^q(xi) != 0 corollary are outside Lean.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Hermes Agent (automated cross-model referee)
+  notes: 'Statement-fidelity comparison of Challenge.lean against Companion paper Theorems 1.1-1.4 (universal
+    H^1 criterion, BDI(2,q), AIII(2/3,q), CII(1,q)) was performed by Hermes Agent''s automated cross-model
+    referee, separately from (1) the automated companion manuscript review and (2) mechanical Lean 4 verification
+    (lake build, #print axioms, and six-kernel lake comparator --paranoid). No human mathematician has
+    independently audited Challenge.lean line by line against the source problem; Jeffrey Quesnelle oversaw
+    pipeline execution and repository maintenance.'
+alignment:
+  namespace: CartanClassicalInstantonSymbols
+  statements:
+  - source: Companion paper Theorems 1.1-1.4 (universal H^1 criterion, BDI(2,q), AIII(2/3,q), CII(1,q))
+    lean: CartanClassicalInstantonSymbols.universal_Q1_criterion
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorems 1.1-1.4 (universal H^1 criterion, BDI(2,q), AIII(2/3,q), CII(1,q))
+    lean: CartanClassicalInstantonSymbols.bdi_2q_obstruction
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorems 1.1-1.4 (universal H^1 criterion, BDI(2,q), AIII(2/3,q), CII(1,q))
+    lean: CartanClassicalInstantonSymbols.aiii_p2_p3_obstruction
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+  - source: Companion paper Theorems 1.1-1.4 (universal H^1 criterion, BDI(2,q), AIII(2/3,q), CII(1,q))
+    lean: CartanClassicalInstantonSymbols.cii_1q_complete_classification
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+acknowledgements: Built on Lean 4 and Mathlib4. Produced with Hermes Agent and hermes-proof-finder (Nous
+  Research).
