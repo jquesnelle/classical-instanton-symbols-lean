@@ -5,12 +5,13 @@ project:
   description: 'Proves four uniform real flat-space exterior-quotient instanton symbol theorems across
     three fixed-rank classical compact symmetric-space families for unbounded dimension parameter q: (1)
     for any real subspace K of two-forms, degree-one symbol cohomology vanishes at every nonzero covector
-    if and only if K contains no nonzero decomposable two-form; (2) for every q >= 3, BDI(2,q) has a
-    nonzero covector with dim H^2(xi) >= C(q+1,2) - 2; (3) for every q >= 3, AIII(2,q) has a nonzero
-    covector with dim H^2(xi) >= 2 and AIII(3,q) has a nonzero covector with dim H^3(xi) >= 5; and (4)
-    for CII(1,q) = HP^q, the degree-three quotient collapses at q = 2, the degree-four quotient collapses
-    and exactness holds in degrees one and two at every nonzero covector for q = 3, and exactness holds
-    in degrees one through three at every nonzero covector for every q >= 4.'
+    if and only if K contains no nonzero decomposable two-form; (2) for every q >= 3 and every nonzero
+    covector xi, BDI(2,q) satisfies dim H^2(xi) >= C(q+1,2) - 2, ruling out degree-two symbol exactness
+    in every nonzero direction; (3) for every q >= 3, AIII(2,q) has a nonzero covector with dim H^2(xi)
+    >= 2 and AIII(3,q) has a nonzero covector with dim H^3(xi) >= 5; and (4) for CII(1,q) = HP^q, the
+    degree-three quotient collapses at q = 2, the degree-four quotient collapses and exactness holds in
+    degrees one and two at every nonzero covector for q = 3, and exactness holds in degrees one through
+    three at every nonzero covector for every q >= 4.'
   authors:
   - Jeffrey Quesnelle
   responsible_maintainers:
@@ -50,14 +51,14 @@ sources:
 status:
   scope: 'Formally proves all four target theorems in CartanClassicalInstantonSymbols over R: (1) for
     any real subspace K of two-forms, degree-one symbol cohomology vanishes at every nonzero covector
-    if and only if K contains no nonzero decomposable two-form; (2) for every q >= 3, BDI(2,q) admits
-    a nonzero covector with dim H^2(xi) >= C(q+1,2) - 2; (3) for every q >= 3, AIII(2,q) admits a nonzero
-    covector with dim H^2(xi) >= 2 and AIII(3,q) admits a nonzero covector with dim H^3(xi) >= 5; and
-    (4) for CII(1,q) = HP^q, the degree-three quotient collapses at q = 2, the degree-four quotient
-    collapses with exactness in degrees one and two at every nonzero covector at q = 3, and exactness
-    holds in degrees one through three at every nonzero covector for every q >= 4. The terminal quaternionic
-    cohomology corollary H^q(xi) != 0 and curved-manifold discussion appear outside Lean in the companion
-    paper.'
+    if and only if K contains no nonzero decomposable two-form; (2) for every q >= 3 and every nonzero
+    covector xi, BDI(2,q) satisfies dim H^2(xi) >= C(q+1,2) - 2, ruling out degree-two symbol exactness
+    in every nonzero direction; (3) for every q >= 3, AIII(2,q) admits a nonzero covector with dim H^2(xi)
+    >= 2 and AIII(3,q) admits a nonzero covector with dim H^3(xi) >= 5; and (4) for CII(1,q) = HP^q, the
+    degree-three quotient collapses at q = 2, the degree-four quotient collapses with exactness in degrees
+    one and two at every nonzero covector at q = 3, and exactness holds in degrees one through three at
+    every nonzero covector for every q >= 4. The terminal quaternionic cohomology corollary H^q(xi) != 0
+    and curved-manifold discussion appear outside Lean in the companion paper.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
